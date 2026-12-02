@@ -19,6 +19,7 @@
 
       tools = pkgs: {
         ganymede = with pkgs; [ claude-code glow tmux direnv nix-direnv];
+        juspay-workmachine = with pkgs; [ claude-code glow tmux direnv nix-direnv ];
       };
 
       mkDots = pkgs: p: pkgs.runCommand "dots-${p}" { } ''

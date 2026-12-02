@@ -1,0 +1,16 @@
+[user]
+        name = mahaprasad.dehury
+        email = mahaprasad.dehury@juspay.in
+        signingKey = ~/.ssh/juspay_workmachine_git_sshkey.pub
+
+[commit]
+        gpgsign = true
+
+[gpg]
+        format = ssh
+
+[core]
+        sshCommand = "ssh -i ~/.ssh/juspay_workmachine_git_sshkey"
+
+[gpg "ssh"]
+        allowedSignersFile = ~/.ssh/allowed_signers
