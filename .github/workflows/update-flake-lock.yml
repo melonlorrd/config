@@ -10,10 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: DeterminateSystems/nix-installer-action@main
-      - uses: DeterminateSystems/update-flake-lock@main
-        with:
-          pr-title: "flake.lock: update"
+      - name: Update flake.lock and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before="$(git rev-parse HEAD)"
+          nix flake update --commit-lock-file
+          if [ "$(git rev-parse HEAD)" = "$before" ]; then
+            echo "flake.lock already up to date"
+          else
+            git push
+          fi
